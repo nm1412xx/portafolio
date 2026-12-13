@@ -1,0 +1,531 @@
+
+/* ========================================
+   NM-DIGITAL
+   RESPONSIVE.CSS
+======================================== */
+
+
+/* ========================================
+   01. NOTEBOOKS Y PANTALLAS MEDIANAS
+======================================== */
+
+@media screen and (max-width: 1100px) {
+
+    :root {
+        --section-spacing: 90px;
+    }
+
+    .header {
+        padding-inline: 28px;
+    }
+
+    .nav {
+        gap: 15px;
+    }
+
+    .nav a {
+        font-size: 0.78rem;
+    }
+
+    .hero {
+        gap: 35px;
+    }
+
+    .hero h1 {
+        font-size: 3.5rem;
+    }
+
+    .hero-image-frame {
+        width: 290px;
+    }
+
+    .hero-decoration-one {
+        width: 340px;
+        height: 340px;
+    }
+
+    .hero-decoration-two {
+        width: 400px;
+        height: 400px;
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ========================================
+   02. TABLETS
+======================================== */
+
+@media screen and (max-width: 850px) {
+
+    :root {
+        --section-spacing: 80px;
+        --header-height: 72px;
+    }
+
+    .header {
+        padding-inline: 24px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+
+        width: 42px;
+        height: 42px;
+        padding: 9px;
+
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-small);
+
+        cursor: pointer;
+    }
+
+    .menu-toggle span {
+        display: block;
+        width: 100%;
+        height: 2px;
+
+        background: var(--color-text);
+        border-radius: 5px;
+
+        transition: var(--transition-normal);
+    }
+
+    .menu-toggle.active span:first-child {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.active span:last-child {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+
+        width: 100%;
+        padding: 10px 24px 18px;
+
+        background: rgba(16, 21, 34, 0.98);
+        border-bottom: 1px solid var(--color-border);
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transform: translateY(-10px);
+
+        transition:
+            opacity var(--transition-normal),
+            visibility var(--transition-normal),
+            transform var(--transition-normal);
+    }
+
+    .nav.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    .nav a {
+        padding: 13px 5px;
+        border-bottom: 1px solid var(--color-border);
+
+        font-size: 0.9rem;
+    }
+
+    .nav a:last-child {
+        border-bottom: none;
+    }
+
+    .nav a::after {
+        display: none;
+    }
+
+    .hero {
+        grid-template-columns: 1fr 0.8fr;
+        min-height: 600px;
+        gap: 25px;
+    }
+
+    .hero h1 {
+        font-size: 2.9rem;
+    }
+
+    .hero-visual {
+        min-height: 350px;
+    }
+
+    .hero-image-frame {
+        width: 245px;
+    }
+
+    .hero-decoration-one {
+        width: 290px;
+        height: 290px;
+    }
+
+    .hero-decoration-two {
+        width: 340px;
+        height: 340px;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .about-card {
+        max-width: 600px;
+    }
+
+    .education-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contact-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ========================================
+   03. TABLETS PEQUEÑAS Y TELÉFONOS GRANDES
+======================================== */
+
+@media screen and (max-width: 650px) {
+
+    :root {
+        --section-spacing: 70px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 40px;
+
+        min-height: auto;
+        padding-top: 75px;
+        padding-bottom: 95px;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-description {
+        margin-inline: auto;
+    }
+
+    .hero-actions,
+    .hero-socials {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        min-height: 330px;
+    }
+
+    .hero-image-frame {
+        width: 235px;
+    }
+
+    .hero-visual-label {
+        right: 8%;
+        bottom: 0;
+    }
+
+    .scroll-indicator {
+        bottom: 18px;
+    }
+
+    .technology-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .experiences-container {
+        grid-template-columns: 1fr;
+    }
+
+    .education-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ========================================
+   04. TELÉFONOS
+======================================== */
+
+@media screen and (max-width: 480px) {
+
+    :root {
+        --section-spacing: 60px;
+    }
+
+    .section,
+    .hero {
+        width: calc(100% - 36px);
+    }
+
+    .header {
+        padding-inline: 18px;
+    }
+
+    .logo {
+        font-size: 1.1rem;
+    }
+
+    .logo img {
+        width: 33px;
+        height: 33px;
+    }
+
+    .hero {
+        padding-top: 60px;
+        padding-bottom: 85px;
+    }
+
+    .hero-eyebrow {
+        font-size: 0.75rem;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.2rem, 10vw, 2.8rem);
+        letter-spacing: -1.3px;
+    }
+
+    .hero h2 {
+        font-size: 1.2rem;
+    }
+
+    .hero-description {
+        font-size: 0.9rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .button {
+        width: 100%;
+    }
+
+    .hero-visual {
+        min-height: 290px;
+    }
+
+    .hero-image-frame {
+        width: 205px;
+    }
+
+    .hero-decoration-one {
+        width: 250px;
+        height: 250px;
+    }
+
+    .hero-decoration-two {
+        width: 285px;
+        height: 285px;
+    }
+
+    .hero-visual-label {
+        right: 0;
+        bottom: -5px;
+        font-size: 0.75rem;
+    }
+
+    .section-heading {
+        margin-bottom: 32px;
+    }
+
+    .section-heading h2 {
+        font-size: 1.8rem;
+    }
+
+    .section-heading > p {
+        font-size: 0.88rem;
+    }
+
+    .about-description h3 {
+        font-size: 1.35rem;
+    }
+
+    .about-description p {
+        font-size: 0.91rem;
+    }
+
+    .about-card {
+        padding: 23px;
+    }
+
+    .technology-card {
+        gap: 11px;
+        padding: 14px;
+    }
+
+    .technology-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 0.75rem;
+    }
+
+    .technology-info h4 {
+        font-size: 0.9rem;
+    }
+
+    .technology-info p {
+        font-size: 0.75rem;
+    }
+
+    .skill-level {
+        padding: 4px 7px;
+        font-size: 0.75rem;
+    }
+
+    .learning-tags {
+        gap: 8px;
+    }
+
+    .learning-tags span {
+        padding: 8px 12px;
+        font-size: 0.75rem;
+    }
+
+    .experiencia,
+    .education-card,
+    .contacto-item {
+        padding: 21px;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-image {
+        height: 195px;
+    }
+
+    .project-content {
+        padding: 20px;
+    }
+
+    .project-content p {
+        min-height: auto;
+    }
+
+    .footer {
+        padding: 35px 18px;
+    }
+
+    .footer p {
+        font-size: 0.75rem;
+    }
+
+    .back-to-top {
+        right: 15px;
+        bottom: 15px;
+        width: 42px;
+        height: 42px;
+    }
+
+    .project-modal {
+        padding: 12px;
+    }
+
+    .modal-content {
+        max-height: 85vh;
+    }
+
+    .modal-image {
+        max-height: 190px;
+    }
+
+    .modal-body {
+        padding: 20px;
+    }
+
+}
+
+
+/* ========================================
+   05. PANTALLAS MUY PEQUEÑAS
+======================================== */
+
+@media screen and (max-width: 350px) {
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .technology-card {
+        flex-wrap: wrap;
+    }
+
+    .skill-level {
+        margin-left: 53px;
+    }
+
+    .hero-socials {
+        gap: 16px;
+    }
+
+}
+
+
+/* ========================================
+   06. POCA ALTURA DE PANTALLA
+======================================== */
+
+@media screen and (max-height: 600px) and (min-width: 851px) {
+
+    .hero {
+        min-height: auto;
+        padding-block: 65px;
+    }
+
+}
+
+
+/* ========================================
+   07. MOVIMIENTO REDUCIDO
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .scroll-indicator span {
+        animation: none;
+    }
+
+    .hero-image-frame,
+    .profile-image {
+        transform: none;
+    }
+
+}
